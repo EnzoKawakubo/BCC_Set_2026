@@ -33,6 +33,7 @@ CREATE TABLE documents (
     issuing_country_id INT NOT NULL,
     issue_date DATE NOT NULL,
     expiry_date DATE NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT uq_document
         UNIQUE (issuing_country_id, document_type, document_number),
@@ -49,4 +50,37 @@ CREATE TABLE documents (
         FOREIGN KEY (issuing_country_id)
         REFERENCES countries(id)
         ON DELETE RESTRICT
+    
+    INDEX idx_documents_traveler (traveler_id),
+    INDEX idx_documents_expiry (expiry_date)
+) ENGINE=InnoDB;
+
+CREATE TABLE agents (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  display_name VARCHAR(100) NOT NULL,
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS inspections (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  traveler_id INT NOT NULL,
+  agent_id INT NOT NULL,
+  decision VARCHAR(10) NOT NULL,
+  reason VARCHAR(500) NOT NULL,
+  inspected_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  
+  CONSTRAINT chk_inspections_decision
+    CHECK (decision IN ('approved', 'denied', 'review')),
+  
+  CONSTRAINT fk_inspections_traveler FOREIGN KEY (traveler_id)
+    REFERENCES travelers(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+  
+  CONSTRAINT fk_inspections_agent FOREIGN KEY (agent_id)
+    REFERENCES agents(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+  
+  INDEX idx_inspections_traveler_date (traveler_id, inspected_at),
+  INDEX idx_inspections_agent_date (agent_id, inspected_at),
+  INDEX idx_inspections_decision_date (decision, inspected_at)
 ) ENGINE=InnoDB;

@@ -66,9 +66,10 @@ python -m pytest
 ## Estado atual
 I - estrutura do projeto, tabelas, menu de terminal e teste inicial.
 II - Conexão com banco de dados em MySQL.
+III - Modelos Python e camada de acesso ao banco de dados.
 
 ## Próximas etapas
-III - Implementar modelos Python e repositórios e viajantes e documentos, por meio de consultas parametrizadas e operações em MySQL.
+IV - Lógica & Validação de documentos.
 
 # ENG-US
 
@@ -123,9 +124,10 @@ python -m pytest
 ## Current Status
 I - Project structure, tables, terminal menu, and initial test.
 II - Connection to a MySQL database.
+III - Python models, and database access layer.
 
 # Next Steps
-III - Implement Python models, repositories, travelers, and documents using parameterized queries and operations in MySQL.
+IV - Logic & Document validation. 
 
 # DEU-DE Grenzkontrolle
 
@@ -180,6 +182,7 @@ python -m pytest
 ## Aktueller Stand
 I – Projektstruktur, Tabellen, Terminal-Menü und erster Test.
 II - Anbindung an eine MySQL-Datenbank.
+III - Python-Modelle & Datenbankzugriffsschicht.
 
 ## Nächste Schritte
-III – Implementierung von Python-Modellen, Repositories, Reisenden und Dokumenten mittels parametrisierter Abfragen und Operationen in MySQL.
+IV – Logik & Dokumentenvalidierung.

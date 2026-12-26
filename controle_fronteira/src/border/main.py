@@ -1,7 +1,6 @@
 """Ponto de entrada da aplicação."""
 
-from fronteira.cli.menu import executar_menu
-
+from border.cli.menu import executar_menu
 
 def main() -> None:
     """Inicia a interface de terminal."""

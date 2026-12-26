@@ -1,7 +1,7 @@
 # Teste de conexão com MySQL
 import sys
 from mysql.connector import Error
-from fronteira.infrastructure.database import conectar
+from src.border.infrastructure.database import conectar
 
 def main() -> int:
     connection = None

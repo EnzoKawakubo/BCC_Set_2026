@@ -1,0 +1,1 @@
+"""Modelos do domínio. As entidades serão adicionadas conforme o projeto evoluir."""
